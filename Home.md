@@ -1,4 +1,4 @@
- #   Set up a fresh MacOS For Development
+#   Set up a fresh MacOS For Development
  
 This is mostly a note to myself on how to set up a fresh MacOS for Java Development. 
 You can use the instructions to install Neovim and use my dotfiles, just follow them 
@@ -21,10 +21,10 @@ the Bare Essentials (see below).
  
  ### ZSH  
  --- 
- `brew install coreutils`
- `brew install zsh zsh-completions`
- Run zsh for default configuration
- Copy the following line to `.zshrc`:
+ `brew install coreutils`  
+ `brew install zsh zsh-completions`  
+ Run zsh for default configuration.
+ Copy the following line to `.zshrc`:  
  `fpath=(/usr/local/share/zsh-completions $fpath)`
  
  #### Install **oh-my-zsh**:
@@ -93,7 +93,7 @@ fi
  `let g:python3_host_prog = "/usr/local/bin/python3"`  
  
   #### Ruby
- Ruby is needed for tmuxinator
+ Ruby is needed for tmuxinator.    
  Make appropriate changes in `.zshenv` (default ruby version or chruby optionally).
  
   #### Install xclip
@@ -137,7 +137,7 @@ fi
  `brew update && brew upgrade brew-cask-completion && brew cleanup && brew cask cleanup`
  
  Check if we already have JDK 6, 7, 8, 9 installed by Homebrew Cask:  
- `brew tap caskroom/versions`
+ `brew tap caskroom/versions`  
  `brew cask info java6`  
  `brew cask info java7`  
  `brew cask info java8`  
@@ -175,7 +175,7 @@ Check java versions:
  export M2=$M2_HOME/bin
  PATH=$M2_HOME/bin:$PATH
 ``` 
- ### Gradle
+ #### Gradle
  `brew update && brew install gradle`  
  ##### Environmental variables in .zshenv
  ````
@@ -184,7 +184,7 @@ Check java versions:
  export GRADLE=$GRADLE_HOME/bin
  PATH=$GRADLE_HOME/bin:$PATH
 ```` 
- ### Jetbrains IDEs
+ #### Jetbrains IDEs
  
  Install IntellijIDEA, Webstorm, Datagrip
  
