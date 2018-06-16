@@ -1,4 +1,4 @@
-#   Set up a fresh MacOS For Development
+#   Set up a fresh MacOS For Java Development
  
 This is mostly a note to myself on how to set up a fresh MacOS for Java Development. 
 You can use the instructions to install Neovim and use my dotfiles, just follow them 
