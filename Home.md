@@ -16,7 +16,7 @@ the Bare Essentials (see below).
  
  ### Git   
  ---
-`ssh-keygen -t rsa -C "kabasakalis@gmail.com"`
+`ssh-keygen -t rsa -C "user@whatver.com"`
  Copy the contents of the public key `/Users/{user}/.ssh` in my github and bitbucket key configurations.
  
  ### ZSH  
