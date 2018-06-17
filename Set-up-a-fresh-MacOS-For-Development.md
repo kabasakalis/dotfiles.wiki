@@ -1,9 +1,18 @@
-#   Set up a fresh MacOS For Java Development
+
  
 This is mostly a note to myself on how to set up a fresh MacOS for Java Development. 
-You can use the instructions to install Neovim and use my dotfiles, just follow them 
+You can use these instructions to install Neovim and my dotfiles configuration, just follow them 
 from the beginning up to Java section. If you are only interested in Neovim, you need only brew from
 the Bare Essentials (see below). 
+
+#### Important Disclaimer
+
+Open source software changes rapidly and usually with no concern for backwards compatibility.
+I learned this **the hard way** when installing my dotfiles in a new Mac. Newest tmux and neovim versions 
+introduced changes that broke my configurations resulting in annoying bugs. Fixing these bugs sometimes takes
+a persistent and time consuming research on relevant online resources.
+Just keep this in mind while installing my dotfile configuration in your system. I did the best I could to document my
+installation during an actual new setup.
 
   ###  Bare Essentials
   ---
@@ -16,7 +25,7 @@ the Bare Essentials (see below).
  
  ### Git   
  ---
-`ssh-keygen -t rsa -C "user@whatever.com"`
+`ssh-keygen -t rsa -C "kabasakalis@gmail.com"`
  Copy the contents of the public key `/Users/{user}/.ssh` in my github and bitbucket key configurations.
  
  ### ZSH  
@@ -31,8 +40,9 @@ the Bare Essentials (see below).
 `curl -L https://github.com/robbyrussell/oh-my-zsh/raw/master/tools/install.sh | sh`
  Switch shell from bash to zsh, in command line:
  `chsh -s /bin/zsh`
+ The defaul `.oh-my-zsh.zsh` will be later overwritten from my dotfiles.
  
- ##### Intall Powerline Fonts for Neovim
+ ##### Install Powerline Fonts for Neovim
  Download and install [Powerline fonts.](https://github.com/powerline/fonts)  
 `cd fonts && install.sh`
  
@@ -53,13 +63,15 @@ fi
  
  ### Install Neovim
  ---
- 
 `brew install neovim`  
- Install essential ruby gems:  
- `sudo gem install rubocop rubocop-rspec starscope ruby-beautify haml-lint scss-lint mdl neovim && npm install js-beautify && install exuberant-ctags && install xclip rcodetools`  
- `sudo gem install tmuxinator`
+
+#### Install essential ruby gems   
+ `sudo gem install rubocop rubocop-rspec starscope ruby-beautify haml-lint scss-lint mdl neovim && npm install js-beautify && install exuberant-ctags && install xclip rcodetools`   
  
-#### Python 
+ #### Tmuxinator 
+  `sudo gem install tmuxinator`
+  
+#### Python
  Install Python. This is required from Neovim.  
  `brew install python (version 3)`  
  `brew install python@2 (version 2)`  
@@ -93,8 +105,8 @@ fi
  `let g:python3_host_prog = "/usr/local/bin/python3"`  
  
   #### Ruby
- Ruby is needed for tmuxinator.    
- Make appropriate changes in `.zshenv` (default ruby version or chruby optionally).
+Mainly for awesome [tmuxinator gem](https://github.com/tmuxinator/tmuxinator)  
+ Make appropriate changes in `.zshenv` (default ruby version if you want to install a version manager).
  
   #### Install xclip
 `brew cask install xquartz`  
