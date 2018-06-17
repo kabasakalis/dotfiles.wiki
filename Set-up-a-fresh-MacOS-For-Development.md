@@ -1,6 +1,6 @@
 
  
-This is a note to myself on how to set up a fresh MacOS for Java Development. 
+This is mostly a note to myself on how to set up a fresh MacOS for Java Development. 
 You can use these instructions to install Neovim and my dotfiles configuration, just follow them 
 from the beginning up to Java section. If you are only interested in Neovim, you need only brew from
 the Bare Essentials (see below). 
@@ -23,10 +23,16 @@ installation during an actual new setup.
   F2 Focus on menu bar, F3 Focus dock, F4 next active window
  
  
+ ### Install iTerm2
+ ---
+ `brew cask install iterm2`
+ 
  ### Git   
  ---
 `ssh-keygen -t rsa -C "kabasakalis@gmail.com"`
  Copy the contents of the public key `/Users/{user}/.ssh` in my github and bitbucket key configurations.
+ 
+ 
  
  ### ZSH  
  --- 
@@ -50,8 +56,13 @@ installation during an actual new setup.
  Make sure `neovim/plugins.vim` file in `dotfiles` contains `Plug 'ryanoasis/vim-devicons'`  
  Install Nerd fonts simply with   
  `brew tap caskroom/fonts`   
- `brew cask install font-hack-nerd-font`  
-Also checkout instructions in [nerd-fonts](https://github.com/ryanoasis/nerd-fonts#font-installation)
+ `brew cask instald font-hack-nerd-font`  
+Also checkout instructions in [nerd-fonts](https://github.com/ryanoasis/nerd-fonts#font-installation)  
+
+After you have installed powerline fonts and nerd fonts you have to use them in iTerm2.
+Go to iTerm2 preferences and assign your favorite powerline font as the main editor font, and your favorite
+nerd font as the non-character font (used to render file-icons among other eye candy).
+
 
  #### Make zsh default shell 
   Add in .bashrc to make zsh default shell  
@@ -125,6 +136,10 @@ Mainly for awesome [tmuxinator gem](https://github.com/tmuxinator/tmuxinator)
  
  2) Run script, (edit version first)
  `./dotfiles/scripts/tmux_install.sh`
+ 
+ ###### You may not able to render powerline fonts in tmux 
+ (bottom bar in screenshot).See my disclaimer on top of this page.
+ I was not able to make this work with the newer version of tmux.
 
  #### Install dotfiles
  `git clone git@github.com:kabasakalis/dotfiles.git` in your home folder.  
@@ -132,9 +147,13 @@ Mainly for awesome [tmuxinator gem](https://github.com/tmuxinator/tmuxinator)
  `git submodule update --init --recursive`  (fetches dotbot)  
   `./dotbot/bin/dotbot -d ~/dotfiles -c ~/dotfiles/installmac.conf.yaml`  
 
-#### Start Neovim 
- Start neovim and type command  
+#### Start Neovim  inside iTerm2
+ Start iTerm2 and then neovim with `nvim` executable and type command  
  `:PlugInstall` (Plugins may install automatically on neovim startup)
+ 
+#### Tmuxinator sessions 
+Create yml configuration files inside `dotfiles/tmuxinator` folder, with name `name`,
+and start the session with alias `txs name`. Stop session with `tks name`.
  
  #### Check Health of Neovim Installation
  In neovim run  `:checkheath` and make sure there are no errors or warnings.
