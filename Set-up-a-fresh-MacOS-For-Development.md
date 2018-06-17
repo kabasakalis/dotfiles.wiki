@@ -1,6 +1,6 @@
 
  
-This is mostly a note to myself on how to set up a fresh MacOS for Java Development. 
+This is a note to myself on how to set up a fresh MacOS for Java Development. 
 You can use these instructions to install Neovim and my dotfiles configuration, just follow them 
 from the beginning up to Java section. If you are only interested in Neovim, you need only brew from
 the Bare Essentials (see below). 
