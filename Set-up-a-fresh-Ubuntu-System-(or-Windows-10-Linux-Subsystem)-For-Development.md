@@ -1,5 +1,4 @@
 
-
 This is mostly a note to myself on how to set up a fresh Linux system for Development. 
 You can use the instructions to install the same setup in your system.
 
@@ -16,7 +15,11 @@ installation during an actual new setup.
   ---
   Download  and install [Chrome](https://www.google.com/chrome)
 
- ### Git   
+ ### Install terminator terminal
+ ---
+ `sudo apt-get install terminator`
+
+ ### Git  
  ---
 `ssh-keygen -t rsa -C "user@whatever.com"`
  Copy the contents of the public key `/home/{user}/.ssh` in my github and bitbucket key configurations.
@@ -43,7 +46,11 @@ fi
  Make sure `neovim/plugins.vim` file in `dotfiles` contains `Plug 'ryanoasis/vim-devicons'`    
 See installation options in [nerd-fonts](https://github.com/ryanoasis/nerd-fonts#font-installation). 
 
-##### Caution, For Windows Linux Subsystem also install fonts in Windows 10 
+After you have installed powerline fonts and nerd fonts you have to use them in your terminal (terminator or your favorite one).
+Go to terminator preferences and assign your favorite powerline font as the main editor font, and your favorite
+nerd font as the non-character font (used to render file-icons among other eye candy).
+
+##### Note: For Windows Linux Subsystem also install fonts in Windows 10 
 
 #### Install **oh-my-zsh**:
 `curl -L https://github.com/robbyrussell/oh-my-zsh/raw/master/tools/install.sh | sh`
@@ -171,6 +178,11 @@ Now that you've noted the interpreter paths, add the following to your `init.vim
  2) Run script, (edit version first)
  `./dotfiles/scripts/tmux_install.sh`
 
+
+###### You may not able to render powerline fonts in tmux 
+ (bottom bar in screenshot).See my disclaimer on top of this page.
+ I was not able to make this work with the newer version of tmux.
+
 ### Install Neovim
 ---
 ````
@@ -187,9 +199,14 @@ sudo apt-get install neovim
  `git submodule update --init --recursive`  (fetches dotbot)  
   `./dotbot/bin/dotbot -d ~/dotfiles -c ~/dotfiles/install.conf.yaml`  
 
-#### Start Neovim 
- Start neovim with `nvim` and type command  
+#### Start Neovim inside your terminal (ex. terminator)
+ Start your terminal and then neovim with `nvim` executable and type command  
  `:PlugInstall` (Plugins may install automatically on neovim startup).
+ 
+ #### Tmuxinator sessions 
+Create yml configuration files inside `dotfiles/tmuxinator` folder, with name `name`,
+and start the session with alias `txs name`. Stop session with `tks name`.
  
  #### Check Health of Neovim Installation
  In neovim run  `:checkheath` and make sure there are no errors or warnings.
+ 
