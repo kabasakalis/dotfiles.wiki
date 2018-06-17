@@ -1,4 +1,4 @@
-#   Set up a fresh Ubuntu System (or Windows 10 Linux Subsystem) For Development 
+
 
 This is mostly a note to myself on how to set up a fresh Linux system for Development. 
 You can use the instructions to install the same setup in your system.
