@@ -43,12 +43,13 @@ a lightweight IDE.
 ---
 ####  Install  [Spacevim](https://github.com/SpaceVim/SpaceVim)
 ---
-####  Install Vim Language Server Protocol client [coc.nvim](https://github.com/neoclide/coc.nvim)
----
-I use coc.vim to provide vim with all other LSP IDE features (leaving only formatting and linting to ALE).
 ####  Asynchronous linting/fixing for Vim and Language Server Protocol (LSP) integration [ALE](https://github.com/w0rp/ale)
 ---
 I use ALE for linting with [clang-tidy](http://clang.llvm.org/extra/clang-tidy/), and code formatting with [clang-format](https://clang.llvm.org/docs/ClangFormat.html) 
+####  Install Vim Language Server Protocol client [coc.nvim](https://github.com/neoclide/coc.nvim)
+---
+I use coc.vim to provide vim with all other LSP IDE features (leaving only formatting and linting to ALE).
+
 #### [My spacevim configuration for coc.vim, cpptaks(CMake), ALE](https://github.com/kabasakalis/dotfiles/tree/master/spacevim)
 ---
 #### [A demo C++ / CMake project to test the setup](https://github.com/kabasakalis/cmake-sfml-template )
